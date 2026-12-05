@@ -3,23 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>استودیو خلاقیت | طراحی و توسعه وب</title>
+    <title>ahj sample | استودیو طراحی گرافیک و هویت بصری</title>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Vazirmatn:wght@300;400;500;700;800&display=swap"
+    />
 
     <style>
       :root {
-        --bg-main: #0c0d10;
-        --bg-surface: #14151a;
-        --glass-bg: rgba(28, 30, 36, 0.55);
-        --glass-bg-hover: rgba(40, 42, 50, 0.7);
-        --glass-border: rgba(161, 161, 170, 0.14);
-        --glass-border-hover: rgba(185, 28, 28, 0.45);
+        --bg-main: #43464f;
+        --glass-bg: rgba(86, 90, 100, 0.52);
+        --glass-bg-hover: rgba(108, 113, 126, 0.72);
+        --glass-border: rgba(255, 255, 255, 0.2);
+        --glass-border-hover: rgba(255, 255, 255, 0.42);
         --text-main: #f4f4f5;
-        --text-secondary: #a1a1aa;
-        --text-muted: #71717a;
-        --red-deep: #450a0a;
-        --red-dark: #7f1d1d;
-        --red-mid: #991b1b;
-        --red-accent: #b91c1c;
+        --text-secondary: #e4e4e7;
+        --text-muted: #c8c8d0;
+        --gray-accent: #d4d4d8;
         --radius-xl: 28px;
         --radius-lg: 22px;
         --radius-md: 16px;
@@ -38,7 +39,59 @@
           sans-serif;
       }
 
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      @keyframes orbFloat1 {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(80px, 60px) scale(1.12);
+        }
+      }
+
+      @keyframes orbFloat2 {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(-90px, -50px) scale(1.15);
+        }
+      }
+
+      @keyframes orbFloat3 {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        50% {
+          transform: translate(60px, -70px) scale(1.1);
+        }
+      }
+
       body {
+        background: linear-gradient(
+          -45deg,
+          #353840,
+          #4c505b,
+          #5d6270,
+          #3f424b,
+          #545864
+        );
+        background-size: 320% 320%;
+        animation: gradientShift 16s ease infinite;
         background-color: var(--bg-main);
         color: var(--text-main);
         min-height: 100vh;
@@ -47,7 +100,6 @@
         position: relative;
       }
 
-      /* پس‌زمینه نوری طوسی و قرمز تیره */
       .ambient-bg {
         position: fixed;
         top: 0;
@@ -64,40 +116,43 @@
         border-radius: 50%;
       }
 
-      .orb-red-1 {
-        width: 720px;
-        height: 720px;
-        background: radial-gradient(
-          circle,
-          rgba(127, 29, 29, 0.34) 0%,
-          rgba(127, 29, 29, 0) 68%
-        );
-        top: -220px;
-        left: -140px;
-      }
-
       .orb-gray-1 {
-        width: 680px;
-        height: 680px;
+        width: 740px;
+        height: 740px;
         background: radial-gradient(
           circle,
-          rgba(113, 113, 122, 0.22) 0%,
-          rgba(113, 113, 122, 0) 68%
+          rgba(244, 244, 245, 0.22) 0%,
+          rgba(244, 244, 245, 0) 68%
         );
-        top: 15%;
-        right: -180px;
+        top: -200px;
+        left: -120px;
+        animation: orbFloat1 18s ease-in-out infinite;
       }
 
-      .orb-red-2 {
-        width: 640px;
-        height: 640px;
+      .orb-gray-2 {
+        width: 700px;
+        height: 700px;
         background: radial-gradient(
           circle,
-          rgba(153, 27, 27, 0.24) 0%,
-          rgba(153, 27, 27, 0) 70%
+          rgba(212, 212, 216, 0.2) 0%,
+          rgba(212, 212, 216, 0) 68%
         );
-        bottom: -200px;
-        right: 15%;
+        top: 18%;
+        right: -160px;
+        animation: orbFloat2 22s ease-in-out infinite;
+      }
+
+      .orb-gray-3 {
+        width: 660px;
+        height: 660px;
+        background: radial-gradient(
+          circle,
+          rgba(161, 161, 170, 0.24) 0%,
+          rgba(161, 161, 170, 0) 70%
+        );
+        bottom: -180px;
+        right: 20%;
+        animation: orbFloat3 20s ease-in-out infinite;
       }
 
       .grid-pattern {
@@ -109,7 +164,7 @@
         z-index: -1;
         pointer-events: none;
         background-image: radial-gradient(
-          rgba(161, 161, 170, 0.08) 1px,
+          rgba(255, 255, 255, 0.11) 1px,
           transparent 1px
         );
         background-size: 32px 32px;
@@ -120,16 +175,15 @@
         -webkit-backdrop-filter: blur(18px);
         backdrop-filter: blur(18px);
         border: 1px solid var(--glass-border);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
       }
 
       .container {
-        max-width: 1280px;
+        max-width: 1160px;
         margin: 0 auto;
         padding: 0 32px;
       }
 
-      /* نوار ناوبری */
       header {
         position: sticky;
         top: 24px;
@@ -149,18 +203,26 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        font-weight: 700;
-        font-size: 1.1rem;
         color: var(--text-main);
         text-decoration: none;
+      }
+
+      .brand-text {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.32rem;
+        letter-spacing: 0.6px;
+        direction: ltr;
+        unicode-bidi: isolate;
+        color: #ffffff;
       }
 
       .brand-dot {
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background: var(--red-accent);
-        box-shadow: 0 0 12px rgba(185, 28, 28, 0.8);
+        background: #ffffff;
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
       }
 
       .nav-links {
@@ -177,10 +239,9 @@
       }
 
       .nav-links a:hover {
-        color: var(--text-main);
+        color: #ffffff;
       }
 
-      /* دکمه‌ها */
       .btn {
         display: inline-flex;
         align-items: center;
@@ -195,44 +256,43 @@
         text-decoration: none;
         border: 1px solid var(--glass-border);
         color: var(--text-main);
-        background: rgba(63, 63, 70, 0.35);
+        background: rgba(113, 113, 122, 0.45);
       }
 
       .btn:hover {
-        background: rgba(82, 82, 91, 0.55);
-        border-color: rgba(212, 212, 216, 0.35);
+        background: rgba(135, 138, 148, 0.65);
+        border-color: rgba(255, 255, 255, 0.45);
         transform: translateY(-2px);
       }
 
-      .btn-red {
-        background: linear-gradient(
-          135deg,
-          rgba(127, 29, 29, 0.85),
-          rgba(153, 27, 27, 0.75)
-        );
-        border-color: rgba(185, 28, 28, 0.6);
-        color: #fafafa;
-        box-shadow: 0 6px 24px rgba(127, 29, 29, 0.35);
+      .btn-primary {
+        background: linear-gradient(135deg, #e4e4e7, #d4d4d8);
+        border-color: #ffffff;
+        color: #27272a;
+        font-weight: 700;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
       }
 
-      .btn-red:hover {
-        background: linear-gradient(
-          135deg,
-          rgba(153, 27, 27, 0.95),
-          rgba(185, 28, 28, 0.85)
-        );
-        border-color: rgba(220, 38, 38, 0.7);
-        box-shadow: 0 10px 30px rgba(153, 27, 27, 0.5);
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #ffffff, #e4e4e7);
+        border-color: #ffffff;
+        color: #18181b;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
       }
 
-      /* بخش اول (Hero) */
+      .ltr-text {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
       .hero {
-        padding: 88px 0 96px;
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
+        padding: 96px 0 84px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 64px;
-        min-height: 78vh;
+        text-align: center;
+        max-width: 820px;
       }
 
       .hero-badge {
@@ -242,9 +302,9 @@
         padding: 8px 18px;
         border-radius: 999px;
         font-size: 0.84rem;
-        color: var(--text-secondary);
-        background: rgba(39, 39, 42, 0.65);
-        border: 1px solid rgba(153, 27, 27, 0.45);
+        color: var(--text-main);
+        background: rgba(113, 113, 122, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.25);
         margin-bottom: 24px;
       }
 
@@ -252,34 +312,33 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: var(--red-accent);
+        background: #ffffff;
       }
 
       .hero h1 {
         font-size: 3.1rem;
         font-weight: 800;
-        line-height: 1.35;
+        line-height: 1.42;
         margin-bottom: 22px;
         letter-spacing: -0.5px;
       }
 
       .hero h1 em {
         font-style: normal;
-        color: #d4d4d8;
-        border-bottom: 3px solid var(--red-mid);
-        padding-bottom: 2px;
+        color: #ffffff;
       }
 
       .hero-desc {
         color: var(--text-secondary);
         font-size: 1.08rem;
-        max-width: 580px;
-        margin-bottom: 36px;
+        max-width: 650px;
+        margin: 0 auto 36px;
       }
 
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 16px;
         margin-bottom: 52px;
       }
@@ -287,9 +346,11 @@
       .stats-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 40px;
+        justify-content: center;
+        gap: 56px;
         padding-top: 32px;
-        border-top: 1px solid rgba(161, 161, 170, 0.14);
+        width: 100%;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
       }
 
       .stat-item strong {
@@ -299,7 +360,7 @@
       }
 
       .stat-item strong span {
-        color: var(--red-accent);
+        color: var(--gray-accent);
       }
 
       .stat-item small {
@@ -307,205 +368,20 @@
         font-size: 0.86rem;
       }
 
-      /* ========= صحنه سه‌بعدی لوگوها (مدل Clay Bezel شبیه عکس نمونه) ========= */
-      .stage-3d {
-        position: relative;
-        height: 480px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .stage-backdrop {
-        position: absolute;
-        top: 0;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        border-radius: var(--radius-xl);
-        z-index: 0;
-        overflow: hidden;
-      }
-
-      .stage-glow {
-        position: absolute;
-        width: 360px;
-        height: 360px;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        border-radius: 50%;
-        background: radial-gradient(
-          circle,
-          rgba(153, 27, 27, 0.34) 0%,
-          rgba(63, 63, 70, 0.14) 48%,
-          transparent 72%
-        );
-        pointer-events: none;
-      }
-
-      .stage-hint {
-        position: absolute;
-        bottom: 18px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 5;
-        white-space: nowrap;
-        font-size: 0.78rem;
-        color: var(--text-secondary);
-        background: rgba(16, 17, 22, 0.84);
-        padding: 6px 16px;
-        border-radius: 999px;
-        border: 1px solid var(--glass-border);
-        pointer-events: none;
-      }
-
-      .logo-slot {
-        position: absolute;
-        z-index: 2;
-        perspective: 900px;
-        touch-action: none;
-        user-select: none;
-        -webkit-user-select: none;
-      }
-
-      .slot-ps {
-        top: 42px;
-        right: 48px;
-      }
-
-      .slot-vsc {
-        top: 152px;
-        left: 42px;
-      }
-
-      .slot-ai {
-        bottom: 58px;
-        right: 78px;
-      }
-
-      .clay-icon-3d {
-        position: relative;
-        width: 134px;
-        height: 134px;
-        transform-style: preserve-3d;
-        cursor: grab;
-        will-change: transform;
-      }
-
-      .clay-icon-3d:active {
-        cursor: grabbing;
-      }
-
-      .clay-layer {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 134px;
-        height: 134px;
-        border-radius: 34px;
-        pointer-events: none;
-      }
-
-      /* کف گودافتاده داخل قاب */
-      .clay-well {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        width: 114px;
-        height: 114px;
-        border-radius: 26px;
-        background: radial-gradient(
-          circle at 32% 28%,
-          #521114 0%,
-          #2a0a0d 55%,
-          #16090b 100%
-        );
-        box-shadow:
-          inset 0 10px 18px rgba(0, 0, 0, 0.72),
-          inset 0 -4px 8px rgba(185, 28, 28, 0.2);
-        transform: translateZ(2px);
-        pointer-events: none;
-      }
-
-      /* لایه‌های قاب برجسته بیرونی (SVG توخالی) */
-      .clay-bezel-layer {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 134px;
-        height: 134px;
-        pointer-events: none;
-      }
-
-      /* لایه‌های حروف/نماد برجسته سه‌بعدی */
-      .clay-symbol-layer {
-        position: absolute;
-        top: 23px;
-        left: 23px;
-        width: 88px;
-        height: 88px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-      }
-
-      /* پشت آیکون هنگام چرخش ۱۸۰ درجه */
-      .clay-back {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 134px;
-        height: 134px;
-        border-radius: 34px;
-        background: radial-gradient(circle at 35% 30%, #3a1214, #18181b 75%);
-        border: 2px solid rgba(153, 27, 27, 0.5);
-        transform: rotateY(180deg) translateZ(13px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        pointer-events: none;
-      }
-
-      .clay-back::after {
-        content: "";
-        width: 54px;
-        height: 54px;
-        border-radius: 16px;
-        border: 3px solid rgba(185, 28, 28, 0.45);
-        background: rgba(69, 10, 10, 0.35);
-      }
-
-      .icon-shadow {
-        position: absolute;
-        width: 108px;
-        height: 22px;
-        bottom: -30px;
-        left: 13px;
-        border-radius: 50%;
-        background: radial-gradient(
-          circle,
-          rgba(0, 0, 0, 0.65) 0%,
-          transparent 72%
-        );
-        pointer-events: none;
-      }
-
-      /* بخش‌ها و فاصله‌گذاری گسترده */
       .section-space {
         padding: 72px 0;
       }
 
       .section-head {
-        margin-bottom: 48px;
+        margin: 0 auto 48px;
         max-width: 680px;
+        text-align: center;
       }
 
       .section-kicker {
         font-size: 0.84rem;
         font-weight: 600;
-        color: var(--red-accent);
+        color: var(--gray-accent);
         letter-spacing: 0.5px;
         margin-bottom: 10px;
         display: block;
@@ -522,16 +398,18 @@
         font-size: 1rem;
       }
 
-      /* کارت‌های تخصص */
       .services-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 860px;
+        margin: 0 auto;
         gap: 28px;
       }
 
       .service-card {
         padding: 36px 30px;
         border-radius: var(--radius-lg);
+        text-align: center;
         transition:
           transform 0.3s ease,
           border-color 0.3s ease,
@@ -548,15 +426,15 @@
         width: 52px;
         height: 52px;
         border-radius: 14px;
-        background: rgba(127, 29, 29, 0.25);
-        border: 1px solid rgba(185, 28, 28, 0.4);
+        background: rgba(130, 134, 146, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.28);
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 800;
         font-size: 1.15rem;
-        color: #f4f4f5;
-        margin-bottom: 24px;
+        color: #ffffff;
+        margin: 0 auto 24px;
       }
 
       .service-card h3 {
@@ -569,12 +447,11 @@
         font-size: 0.94rem;
       }
 
-      /* بخش نمونه‌کارها */
       .portfolio-bar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
         gap: 20px;
         margin-bottom: 36px;
       }
@@ -582,13 +459,14 @@
       .filters {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 10px;
       }
 
       .filter-btn {
         padding: 10px 20px;
         border-radius: 999px;
-        background: rgba(24, 24, 27, 0.6);
+        background: rgba(86, 90, 100, 0.55);
         border: 1px solid var(--glass-border);
         color: var(--text-secondary);
         font-size: 0.9rem;
@@ -597,19 +475,21 @@
       }
 
       .filter-btn:hover {
-        color: var(--text-main);
-        border-color: rgba(161, 161, 170, 0.35);
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.42);
       }
 
       .filter-btn.active {
-        color: #fafafa;
-        background: rgba(127, 29, 29, 0.55);
-        border-color: rgba(185, 28, 28, 0.7);
+        color: #27272a;
+        font-weight: 700;
+        background: #e4e4e7;
+        border-color: #ffffff;
       }
 
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(320px, 410px));
+        justify-content: center;
         gap: 32px;
       }
 
@@ -623,6 +503,7 @@
         display: flex;
         flex-direction: column;
         cursor: pointer;
+        text-align: center;
       }
 
       .card:hover {
@@ -636,7 +517,7 @@
         height: 235px;
         object-fit: cover;
         display: block;
-        background: #18181b;
+        background: #3d4048;
         border-bottom: 1px solid var(--glass-border);
       }
 
@@ -645,47 +526,23 @@
         flex: 1;
         display: flex;
         flex-direction: column;
+        align-items: center;
       }
 
       .card-meta {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
         margin-bottom: 14px;
       }
 
       .card-cat {
         font-size: 0.78rem;
-        color: #e4e4e7;
-        background: rgba(127, 29, 29, 0.38);
-        border: 1px solid rgba(185, 28, 28, 0.45);
+        color: #ffffff;
+        background: rgba(120, 124, 136, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.28);
         padding: 4px 12px;
         border-radius: 999px;
-      }
-
-      .delete-btn {
-        background: rgba(127, 29, 29, 0.25);
-        border: 1px solid rgba(185, 28, 28, 0.45);
-        color: #fca5a5;
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        font-size: 0.85rem;
-        opacity: 0;
-        transition: all 0.2s ease;
-      }
-
-      .card:hover .delete-btn {
-        opacity: 1;
-      }
-
-      .delete-btn:hover {
-        background: rgba(185, 28, 28, 0.6);
-        color: #fff;
       }
 
       .card-title {
@@ -703,27 +560,19 @@
         overflow: hidden;
       }
 
-      .empty-state {
-        grid-column: 1 / -1;
-        text-align: center;
-        padding: 72px 24px;
-        border-radius: var(--radius-lg);
-        color: var(--text-secondary);
-      }
-
-      /* بنر تماس با ما */
       .cta-banner {
         padding: 64px 48px;
         border-radius: var(--radius-xl);
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         align-items: center;
-        justify-content: space-between;
-        gap: 32px;
+        justify-content: center;
+        text-align: center;
+        gap: 28px;
         background: linear-gradient(
           135deg,
-          rgba(28, 30, 36, 0.72),
-          rgba(69, 10, 10, 0.35)
+          rgba(96, 100, 112, 0.72),
+          rgba(70, 74, 84, 0.78)
         );
       }
 
@@ -734,17 +583,25 @@
 
       .cta-banner p {
         color: var(--text-secondary);
-        max-width: 540px;
+        max-width: 560px;
+        margin: 0 auto;
       }
 
-      /* مودال‌ها */
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+      }
+
       .modal-overlay {
         position: fixed;
         top: 0;
         right: 0;
         bottom: 0;
         left: 0;
-        background: rgba(9, 9, 11, 0.8);
+        background: rgba(40, 42, 48, 0.78);
         -webkit-backdrop-filter: blur(10px);
         backdrop-filter: blur(10px);
         z-index: 100;
@@ -760,16 +617,12 @@
 
       .modal {
         width: 100%;
-        max-width: 540px;
+        max-width: 780px;
         border-radius: var(--radius-lg);
         padding: 32px;
         max-height: 90vh;
         overflow-y: auto;
-        background: rgba(20, 21, 26, 0.94);
-      }
-
-      .modal-lg {
-        max-width: 760px;
+        background: rgba(68, 71, 80, 0.96);
       }
 
       .modal-header {
@@ -784,7 +637,7 @@
       }
 
       .close-btn {
-        background: rgba(63, 63, 70, 0.45);
+        background: rgba(113, 113, 122, 0.55);
         border: 1px solid var(--glass-border);
         color: var(--text-main);
         width: 36px;
@@ -797,81 +650,29 @@
       }
 
       .close-btn:hover {
-        background: rgba(153, 27, 27, 0.6);
-      }
-
-      .form-group {
-        margin-bottom: 18px;
-      }
-
-      .form-group label {
-        display: block;
-        font-size: 0.88rem;
-        color: var(--text-secondary);
-        margin-bottom: 8px;
-      }
-
-      .form-control {
-        width: 100%;
-        padding: 12px 16px;
-        border-radius: var(--radius-sm);
-        background: rgba(39, 39, 42, 0.5);
-        border: 1px solid var(--glass-border);
-        color: var(--text-main);
-        font-size: 0.94rem;
-        outline: none;
-      }
-
-      .form-control:focus {
-        border-color: var(--red-accent);
-      }
-
-      select.form-control option {
-        background: #18181b;
-        color: #f4f4f5;
-      }
-
-      textarea.form-control {
-        resize: vertical;
-        min-height: 92px;
-      }
-
-      .upload-box {
-        display: block;
-        border: 1.5px dashed rgba(161, 161, 170, 0.35);
-        border-radius: var(--radius-sm);
-        padding: 24px;
-        text-align: center;
-        cursor: pointer;
-        background: rgba(24, 24, 27, 0.4);
-        color: var(--text-secondary);
-      }
-
-      .upload-box:hover {
-        border-color: var(--red-accent);
-        background: rgba(39, 39, 42, 0.45);
-      }
-
-      .upload-box input {
-        display: none;
-      }
-
-      .preview-img {
-        max-width: 100%;
-        max-height: 190px;
-        border-radius: 10px;
-        margin: 14px auto 0;
-        display: none;
-        object-fit: cover;
+        background: rgba(161, 161, 170, 0.75);
       }
 
       .view-img {
         width: 100%;
         max-height: 430px;
-        object-fit: cover;
+        object-fit: contain;
+        background: #3b3e47;
+        border-radius: var(--radius-sm);
+        margin-bottom: 18px;
+        border: 1px solid var(--glass-border);
+      }
+
+      .view-extra-img {
+        width: 100%;
+        max-height: 240px;
+        object-fit: contain;
+        background: #ffffff;
+        padding: 16px;
         border-radius: var(--radius-sm);
         margin-bottom: 22px;
         border: 1px solid var(--glass-border);
+        display: none;
       }
 
       footer {
@@ -880,14 +681,12 @@
         margin-top: 40px;
         color: var(--text-muted);
         font-size: 0.88rem;
-        border-top: 1px solid rgba(161, 161, 170, 0.12);
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
       }
 
       @media (max-width: 980px) {
         .hero {
-          grid-template-columns: 1fr;
-          padding: 48px 0 56px;
-          gap: 44px;
+          padding: 56px 0;
         }
         .hero h1 {
           font-size: 2.3rem;
@@ -904,48 +703,20 @@
         .container {
           padding: 0 20px;
         }
-        .stage-3d {
-          height: 420px;
-        }
-        .logo-slot {
-          transform: scale(0.84);
-        }
-        .slot-ps {
-          top: 30px;
-          right: 12px;
-        }
-        .slot-vsc {
-          top: 132px;
-          left: 10px;
-        }
-        .slot-ai {
-          bottom: 52px;
-          right: 20px;
-        }
         .grid {
           grid-template-columns: 1fr;
         }
         .cta-banner {
           padding: 40px 24px;
         }
-        .delete-btn {
-          opacity: 1;
-        }
       }
     </style>
-
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap"
-      media="print"
-      onload="this.media = 'all'"
-    />
   </head>
   <body>
     <div class="ambient-bg">
-      <div class="orb orb-red-1"></div>
       <div class="orb orb-gray-1"></div>
-      <div class="orb orb-red-2"></div>
+      <div class="orb orb-gray-2"></div>
+      <div class="orb orb-gray-3"></div>
     </div>
     <div class="grid-pattern"></div>
 
@@ -954,7 +725,7 @@
       <nav class="navbar glass">
         <a href="#" class="brand">
           <span class="brand-dot"></span>
-          استودیو طراحی Ahj
+          <span class="brand-text">ahj sample</span>
         </a>
 
         <div class="nav-links">
@@ -963,74 +734,44 @@
           <a href="#contact">همکاری</a>
         </div>
 
-        <button class="btn btn-red" onclick="openAddModal()">
-          + افزودن پروژه
-        </button>
+        <a href="#contact" class="btn btn-primary">شروع همکاری</a>
       </nav>
     </header>
 
     <main class="container">
-      <!-- بخش معرفی و آیکون‌های سه‌بعدی -->
+      <!-- بخش معرفی -->
       <section class="hero">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span></span>
-            طراحی گرافیک، UI/UX و توسعه وب
-          </div>
-          <h1>
-            تلفیق <em>هنر بصری</em> و<br />
-            دقت در مهندسی کد
-          </h1>
-          <p class="hero-desc">
-            من ایده‌های خام را به هویت‌های بصری ماندگار و وب‌سایت‌های سریع و
-            مدرن تبدیل می‌کنم. از اتود اولیه و طراحی گرافیک در فتوشاپ و
-            ایلاستریتور تا پیاده‌سازی تمیز و استاندارد در VS Code.
-          </p>
+        <div class="hero-badge">
+          <span></span>
+          طراحی گرافیک، برندینگ و تجربه بصری
+        </div>
+        <h1>
+          خلق <em>هویت‌های بصری</em><br />
+          ماندگار، دقیق و مدرن
+        </h1>
+        <p class="hero-desc">
+          در استودیو ahj sample، ایده‌های خام با نگاهی هنری و استانداردهای روز
+          دنیا به آثاری چشم‌نواز تبدیل می‌شوند؛ از طراحی گرافیک، پوستر و اصلاح
+          رنگ حرفه‌ای تا ساخت هویت بصری یکپارچه برای برند شما.
+        </p>
 
-          <div class="hero-actions">
-            <a href="#portfolio" class="btn btn-red">مشاهده گالری پروژه‌ها</a>
-            <a href="#contact" class="btn">گفتگو درباره پروژه جدید</a>
-          </div>
-
-          <div class="stats-row">
-            <div class="stat-item">
-              <strong>۴۰<span>+</span></strong>
-              <small>پروژه تکمیل‌شده</small>
-            </div>
-            <div class="stat-item">
-              <strong>۴<span>+</span></strong>
-              <small>سال تجربه تخصصی</small>
-            </div>
-            <div class="stat-item">
-              <strong>۱۰۰<span>٪</span></strong>
-              <small>تمرکز بر جزئیات و کیفیت</small>
-            </div>
-          </div>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn btn-primary">مشاهده گالری آثار</a>
+          <a href="#contact" class="btn">گفتگو درباره پروژه جدید</a>
         </div>
 
-        <!-- ویترین سه‌بعدی تعاملی -->
-        <div class="stage-3d" id="stage3d">
-          <div class="stage-backdrop glass">
-            <div class="stage-glow"></div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong>۴۰<span>+</span></strong>
+            <small>پروژه موفق طراحی</small>
           </div>
-
-          <div class="logo-slot slot-ps">
-            <div class="clay-icon-3d" id="cubePs"></div>
-            <div class="icon-shadow"></div>
+          <div class="stat-item">
+            <strong>۴<span>+</span></strong>
+            <small>سال تجربه تخصصی</small>
           </div>
-
-          <div class="logo-slot slot-vsc">
-            <div class="clay-icon-3d" id="cubeVsc"></div>
-            <div class="icon-shadow"></div>
-          </div>
-
-          <div class="logo-slot slot-ai">
-            <div class="clay-icon-3d" id="cubeAi"></div>
-            <div class="icon-shadow"></div>
-          </div>
-
-          <div class="stage-hint">
-            روی هر لوگو دست بزنید و به چپ، راست، بالا یا پایین بچرخانید
+          <div class="stat-item">
+            <strong>۱۰۰<span>٪</span></strong>
+            <small>تمرکز بر ظرافت و کیفیت</small>
           </div>
         </div>
       </section>
@@ -1039,10 +780,12 @@
       <section id="expertise" class="section-space">
         <div class="section-head">
           <span class="section-kicker">حوزه‌های تخصصی</span>
-          <h2 class="section-title">از کانسپت گرافیکی تا کدنویسی نهایی</h2>
+          <h2 class="section-title">
+            از اتود اولیه تا خروجی حرفه‌ای چاپ و دیجیتال
+          </h2>
           <p class="section-subtitle">
-            ترکیب مهارت در ابزارهای طراحی و برنامه‌نویسی باعث می‌شود خروجی نهایی
-            دقیقاً مطابق با طرح و بدون افت کیفیت پیاده‌سازی شود.
+            ترکیب خلاقیت هنری و تسلط بر ابزارهای استاندارد طراحی، باعث می‌شود
+            هویت بصری برند شما در هر رسانه‌ای متمایز و ماندگار دیده شود.
           </p>
         </div>
 
@@ -1051,8 +794,8 @@
             <div class="service-icon">Ps</div>
             <h3>طراحی بصری و رتوش حرفه‌ای</h3>
             <p>
-              ساخت پوسترها، کاورهای تبلیغاتی، ترکیب‌بندی تصاویر و طراحی رابط‌های
-              کاربری چشم‌نواز با جزئیات دقیق در فتوشاپ.
+              طراحی پوسترها، کاورهای تبلیغاتی، فتومونتاژ و اصلاح رنگ تخصصی با
+              رعایت دقیق نور، سایه و ترکیب‌بندی در فتوشاپ.
             </p>
           </div>
 
@@ -1060,17 +803,8 @@
             <div class="service-icon">Ai</div>
             <h3>هویت برند و طراحی وکتور</h3>
             <p>
-              طراحی لوگو، آیکون‌های اختصاصی، تایپوگرافی و ست اداری مقیاس‌پذیر با
-              خطوط تمیز و استانداردهای چاپ و دیجیتال.
-            </p>
-          </div>
-
-          <div class="service-card glass">
-            <div class="service-icon">&lt;/&gt;</div>
-            <h3>توسعه وب مدرن</h3>
-            <p>
-              پیاده‌سازی وب‌سایت‌های ریسپانسیو، سریع و تعاملی با کدنویسی تمیز،
-              انیمیشن‌های نرم و تجربه کاربری بی‌نقص.
+              طراحی لوگو، آیکون‌های اختصاصی، تایپوگرافی و ست اداری با خطوط دقیق
+              و مقیاس‌پذیر متناسب با استانداردهای چاپ و نمایشگر.
             </p>
           </div>
         </div>
@@ -1082,8 +816,8 @@
           <span class="section-kicker">آرشیو آثار</span>
           <h2 class="section-title">گزیده پروژه‌ها و نمونه‌کارها</h2>
           <p class="section-subtitle">
-            روی هر پروژه کلیک کنید تا تصویر کامل و جزئیات آن را ببینید، یا پروژه
-            جدیدی به گالری خود اضافه کنید.
+            برای مشاهده تصویر بزرگ‌تر و جزئیات هر پروژه، روی کارت مورد نظر کلیک
+            کنید.
           </p>
         </div>
 
@@ -1092,18 +826,13 @@
             <button class="filter-btn active" data-filter="همه">
               همه آثار
             </button>
-            <button class="filter-btn" data-filter="طراحی وب">طراحی وب</button>
             <button class="filter-btn" data-filter="گرافیک و برندینگ">
               گرافیک و برندینگ
             </button>
-            <button class="filter-btn" data-filter="رابط کاربری">
-              رابط کاربری
+            <button class="filter-btn" data-filter="طراحی بصری">
+              طراحی بصری
             </button>
           </div>
-
-          <button class="btn" onclick="openAddModal()">
-            + آپلود نمونه‌کار جدید
-          </button>
         </div>
 
         <div class="grid" id="portfolioGrid"></div>
@@ -1113,16 +842,19 @@
       <section id="contact" class="section-space">
         <div class="cta-banner glass">
           <div>
-            <h2>پروژه‌ای در ذهن دارید؟ بیایید خلقش کنیم.</h2>
+            <h2>ایده‌ای در ذهن دارید؟ بیایید به آن شکل بدهیم.</h2>
             <p>
-              برای سفارش طراحی سایت، هویت بصری برند یا همکاری در پروژه‌های
-              خلاقانه می‌توانید مستقیماً با من در ارتباط باشید.
+              برای سفارش طراحی لوگو، هویت بصری برند و پوستر تبلیغاتی می‌توانید
+              مستقیماً از طریق ایمیل یا تماس تلفنی با ما در ارتباط باشید.
             </p>
           </div>
-          <div style="display: flex; gap: 14px; flex-wrap: wrap">
-            <a href="mailto:hello@example.com" class="btn btn-red"
-              >ارسال ایمیل</a
-            >
+          <div class="contact-actions">
+            <a href="mailto:ahjgraphics@gmail.com" class="btn btn-primary">
+              ایمیل: <span class="ltr-text">ahjgraphics@gmail.com</span>
+            </a>
+            <a href="tel:09202025838" class="btn">
+              شماره تماس: <span class="ltr-text">09202025838</span>
+            </a>
             <a href="#" class="btn">بازگشت به بالا ↑</a>
           </div>
         </div>
@@ -1130,87 +862,18 @@
     </main>
 
     <footer class="container">
-      <p>طراحی و توسعه با تم طوسی و قرمز تیره © ۲۰۲۶ — تمامی حقوق محفوظ است</p>
+      <p>ahj sample © ۲۰۲۶ — تمامی حقوق محفوظ است</p>
     </footer>
-
-    <!-- مودال افزودن نمونه‌کار -->
-    <div class="modal-overlay" id="addModal">
-      <div class="modal glass">
-        <div class="modal-header">
-          <h2>افزودن نمونه‌کار جدید</h2>
-          <button class="close-btn" onclick="closeAddModal()">✕</button>
-        </div>
-        <form id="projectForm">
-          <div class="form-group">
-            <label>تصویر پروژه</label>
-            <label class="upload-box">
-              <input type="file" id="imageInput" accept="image/*" required />
-              <span id="uploadText"
-                >برای انتخاب تصویر کلیک کنید (JPG, PNG, WebP)</span
-              >
-              <img id="previewImg" class="preview-img" alt="پیش‌نمایش" />
-            </label>
-          </div>
-
-          <div class="form-group">
-            <label for="titleInput">عنوان پروژه</label>
-            <input
-              type="text"
-              id="titleInput"
-              class="form-control"
-              placeholder="مثلاً: طراحی وب‌سایت فروشگاهی"
-              required
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="categoryInput">دسته‌بندی</label>
-            <select id="categoryInput" class="form-control">
-              <option value="طراحی وب">طراحی وب</option>
-              <option value="گرافیک و برندینگ">گرافیک و برندینگ</option>
-              <option value="رابط کاربری">رابط کاربری</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="descInput">توضیحات پروژه</label>
-            <textarea
-              id="descInput"
-              class="form-control"
-              placeholder="هدف پروژه، ابزارهای استفاده‌شده و نتیجه..."
-              required
-            ></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="linkInput">لینک مشاهده (اختیاری)</label>
-            <input
-              type="url"
-              id="linkInput"
-              class="form-control"
-              placeholder="https://example.com"
-            />
-          </div>
-
-          <button
-            type="submit"
-            class="btn btn-red"
-            style="width: 100%; margin-top: 8px"
-          >
-            ثبت و نمایش در گالری
-          </button>
-        </form>
-      </div>
-    </div>
 
     <!-- مودال نمایش جزئیات -->
     <div class="modal-overlay" id="viewModal">
-      <div class="modal modal-lg glass">
+      <div class="modal glass">
         <div class="modal-header">
           <h2 id="viewTitle">عنوان پروژه</h2>
           <button class="close-btn" onclick="closeViewModal()">✕</button>
         </div>
         <img id="viewImg" class="view-img" src="" alt="" />
+        <img id="viewExtraImg" class="view-extra-img" src="" alt="" />
         <div style="margin-bottom: 14px">
           <span id="viewCat" class="card-cat">دسته‌بندی</span>
         </div>
@@ -1218,31 +881,22 @@
           id="viewDesc"
           style="
             color: var(--text-secondary);
-            margin-bottom: 26px;
             white-space: pre-line;
+            line-height: 1.9;
           "
         ></p>
-        <a
-          id="viewLink"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-red"
-          style="display: none"
-          >مشاهده نسخه آنلاین ↗</a
-        >
       </div>
     </div>
 
     <script>
-      /* ========= ۱. اسکرول نرم سینمایی (Locomotion Smooth Scroll) ========= */
+      /* ========= ۱. اسکرول نرم ========= */
       function easeInOutQuart(t) {
         return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
       }
 
       let scrollAnimId = null;
 
-      function smoothScrollTo(targetY, duration = 1250) {
+      function smoothScrollTo(targetY, duration = 1100) {
         if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
         const startY = window.scrollY || window.pageYOffset || 0;
         const diff = targetY - startY;
@@ -1268,7 +922,7 @@
           const href = anchor.getAttribute("href");
           e.preventDefault();
           if (href === "#") {
-            smoothScrollTo(0, 1250);
+            smoothScrollTo(0, 1100);
             return;
           }
           const target = document.querySelector(href);
@@ -1278,296 +932,90 @@
             target.getBoundingClientRect().top +
             (window.scrollY || window.pageYOffset) -
             headerOffset;
-          smoothScrollTo(Math.max(0, targetPos), 1300);
+          smoothScrollTo(Math.max(0, targetPos), 1150);
         });
       });
 
-      /* ========= ۲. ساخت آیکون‌های سه‌بعدی با قاب برجسته و حروف اکسترود شده (شبیه عکس نمونه) ========= */
-      function getSymbolSVG(type, fillColor, strokeColor, isFront) {
-        if (type === "ps" || type === "ai") {
-          const label = type === "ps" ? "Ps" : "Ai";
-          return `
-          <svg viewBox="0 0 100 100" width="88" height="88">
-            <text x="50" y="69" text-anchor="middle"
-              font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
-              font-weight="900" font-size="54" letter-spacing="-2.5"
-              fill="${fillColor}"
-              stroke="${strokeColor}"
-              stroke-width="${isFront ? "2.5" : "3.5"}"
-              stroke-linejoin="round"
-              paint-order="stroke">${label}</text>
-          </svg>
-        `;
-        }
-
-        // لوگوی سه‌بعدی VS Code
-        if (isFront) {
-          return `
-          <svg viewBox="0 0 100 100" width="82" height="82">
-            <path d="M74 89 L13 38 L22 30 L74 69 Z" fill="#a1a1aa" stroke="#a1a1aa" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M74 11 L13 62 L22 70 L74 31 Z" fill="#e4e4e7" stroke="#e4e4e7" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M74 11 L90 19 L90 81 L74 89 Z" fill="#fafafa" stroke="#fafafa" stroke-width="2.5" stroke-linejoin="round"/>
-          </svg>
-        `;
-        }
-
-        return `
-        <svg viewBox="0 0 100 100" width="82" height="82">
-          <path d="M74 89 L13 38 L22 30 L74 69 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M74 11 L13 62 L22 70 L74 31 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M74 11 L90 19 L90 81 L74 89 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
-        </svg>
-      `;
-      }
-
-      function getBezelSVG(idPrefix, isTopFace, layerColor) {
-        if (!isTopFace) {
-          return `
-          <svg viewBox="0 0 134 134" width="134" height="134">
-            <rect x="8" y="8" width="118" height="118" rx="28" fill="none" stroke="${layerColor}" stroke-width="15"/>
-          </svg>
-        `;
-        }
-        return `
-        <svg viewBox="0 0 134 134" width="134" height="134">
-          <defs>
-            <linearGradient id="${idPrefix}RimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#dc2626"/>
-              <stop offset="45%" stop-color="#991b1b"/>
-              <stop offset="100%" stop-color="#52525b"/>
-            </linearGradient>
-          </defs>
-          <!-- بدنه پف‌دار قاب بیرونی -->
-          <rect x="8" y="8" width="118" height="118" rx="28" fill="none" stroke="url(#${idPrefix}RimGrad)" stroke-width="15"/>
-          <!-- خط نور ملایم لبه بالایی قاب برای حس سه‌بعدی رسی -->
-          <rect x="7" y="7" width="120" height="120" rx="29" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-        </svg>
-      `;
-      }
-
-      function buildClay3DIcon(elementId, type) {
-        const el = document.getElementById(elementId);
-        let html = `<div class="clay-back"></div>`;
-
-        // ۱. بدنه ضخیم پشتی آیکون (از -12px تا +1px)
-        const bodySteps = 8;
-        for (let i = 0; i < bodySteps; i++) {
-          const z = -12 + (13 * i) / (bodySteps - 1);
-          const shade = i < 3 ? "#1f1214" : i < 6 ? "#3b1114" : "#591417";
-          html += `<div class="clay-layer" style="transform: translateZ(${z.toFixed(1)}px); background: ${shade}; border: 1px solid rgba(161,161,170,0.08);"></div>`;
-        }
-
-        // ۲. کف گودافتاده وسط
-        html += `<div class="clay-well"></div>`;
-
-        // ۳. قاب برجسته بیرونی (از +3px تا +17px)
-        const bezelSteps = 7;
-        for (let i = 0; i < bezelSteps; i++) {
-          const z = 3 + (14 * i) / (bezelSteps - 1);
-          const isTop = i === bezelSteps - 1;
-          const rimShade = i < 2 ? "#450a0a" : i < 5 ? "#6d1316" : "#88181b";
-          html += `<div class="clay-bezel-layer" style="transform: translateZ(${z.toFixed(1)}px);">${getBezelSVG(elementId, isTop, rimShade)}</div>`;
-        }
-
-        // ۴. سایه نرم حروف روی کف گودافتاده
-        html += `<div class="clay-symbol-layer" style="transform: translate3d(3px, 5px, 3px); opacity: 0.55; filter: blur(1.5px);">${getSymbolSVG(type, "#09090b", "#09090b", false)}</div>`;
-
-        // ۵. اکستروژن سه‌بعدی حروف و نماد (از +4.5px تا +16.5px)
-        const symSteps = 8;
-        for (let i = 0; i < symSteps; i++) {
-          const z = 4.5 + (12 * i) / (symSteps - 1);
-          const isFront = i === symSteps - 1;
-          const sideFill = i < 3 ? "#52525b" : i < 6 ? "#71717a" : "#a1a1aa";
-          const fill = isFront ? "#f4f4f5" : sideFill;
-          const stroke = isFront ? "#fafafa" : sideFill;
-          html += `<div class="clay-symbol-layer" style="transform: translateZ(${z.toFixed(1)}px);">${getSymbolSVG(type, fill, stroke, isFront)}</div>`;
-        }
-
-        el.innerHTML = html;
-      }
-
-      buildClay3DIcon("cubePs", "ps");
-      buildClay3DIcon("cubeVsc", "vsc");
-      buildClay3DIcon("cubeAi", "ai");
-
-      /* ========= ۳. کنترل چرخش مستقل و حساس هر آیکون با لمس/موس (چپ، راست، بالا، پایین) ========= */
-      function setupInteractive3DIcon(elementId, initX, initY) {
-        const el = document.getElementById(elementId);
-        const state = {
-          rotX: initX,
-          rotY: initY,
-          velX: 0,
-          velY: 0,
-          hoverX: 0,
-          hoverY: 0,
-          targetHoverX: 0,
-          targetHoverY: 0,
-          isDragging: false,
-          lastX: 0,
-          lastY: 0,
-        };
-
-        // وقتی نشانگر یا انگشت روی آیکون گذاشته شد
-        el.addEventListener("pointerdown", (e) => {
-          state.isDragging = true;
-          state.lastX = e.clientX;
-          state.lastY = e.clientY;
-          state.velX = 0;
-          state.velY = 0;
-          el.setPointerCapture(e.pointerId);
-        });
-
-        el.addEventListener("pointermove", (e) => {
-          if (state.isDragging) {
-            const dx = e.clientX - state.lastX;
-            const dy = e.clientY - state.lastY;
-            state.lastX = e.clientX;
-            state.lastY = e.clientY;
-
-            // حساسیت بالا برای چرخش مستقیم چپ/راست و بالا/پایین
-            const sensitivity = 0.95;
-            state.velY = dx * sensitivity;
-            state.velX = -dy * sensitivity;
-
-            state.rotY += state.velY;
-            state.rotX += state.velX;
-          } else {
-            // واکنش سریع و حساس حتی با حرکت دادن موس روی همان آیکون
-            const rect = el.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            state.targetHoverY = nx * 42;
-            state.targetHoverX = -ny * 36;
-          }
-        });
-
-        function stopDrag() {
-          state.isDragging = false;
-        }
-
-        el.addEventListener("pointerup", stopDrag);
-        el.addEventListener("pointercancel", stopDrag);
-
-        el.addEventListener("pointerleave", () => {
-          if (!state.isDragging) {
-            state.targetHoverX = 0;
-            state.targetHoverY = 0;
-          }
-        });
-
-        return { el, state };
-      }
-
-      const interactiveIcons = [
-        setupInteractive3DIcon("cubePs", 15, -24),
-        setupInteractive3DIcon("cubeVsc", 12, 24),
-        setupInteractive3DIcon("cubeAi", -14, -20),
-      ];
-
-      function animateIconsLoop() {
-        for (const item of interactiveIcons) {
-          const s = item.state;
-
-          // اعمال لختی نرم بعد از رها کردن انگشت یا موس
-          if (!s.isDragging) {
-            s.rotY += s.velY;
-            s.rotX += s.velX;
-            s.velX *= 0.92;
-            s.velY *= 0.92;
-          }
-
-          // نرمی حرکت hover
-          s.hoverX += (s.targetHoverX - s.hoverX) * 0.16;
-          s.hoverY += (s.targetHoverY - s.hoverY) * 0.16;
-
-          const finalX = s.rotX + s.hoverX;
-          const finalY = s.rotY + s.hoverY;
-
-          item.el.style.transform = `rotateX(${finalX.toFixed(2)}deg) rotateY(${finalY.toFixed(2)}deg)`;
-        }
-        requestAnimationFrame(animateIconsLoop);
-      }
-
-      requestAnimationFrame(animateIconsLoop);
-
-      /* ========= ۴. مدیریت نمونه‌کارها ========= */
-      const STORAGE_KEY = "crimson_gray_portfolio_v2";
-
-      function makeRedGraySVG(label, sub) {
+      /* ========= ۲. نمایش نمونه‌کارها ========= */
+      function makeGraySVG(label, sub) {
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
         <defs>
           <radialGradient id="rg" cx="30%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#991b1b" stop-opacity="0.75"/>
-            <stop offset="100%" stop-color="#14151a" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#9ca3af" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#3f434c" stop-opacity="0"/>
           </radialGradient>
         </defs>
-        <rect width="800" height="500" fill="#14151a"/>
+        <rect width="800" height="500" fill="#4b4f59"/>
         <rect width="800" height="500" fill="url(#rg)"/>
-        <rect x="90" y="70" width="620" height="360" rx="22" fill="rgba(39,39,42,0.55)" stroke="rgba(185,28,28,0.45)" stroke-width="2"/>
-        <circle cx="630" cy="140" r="46" fill="rgba(127,29,29,0.45)" stroke="rgba(244,244,245,0.2)"/>
-        <text x="400" y="245" font-family="sans-serif" font-weight="bold" font-size="30" fill="#f4f4f5" text-anchor="middle">${label}</text>
-        <text x="400" y="288" font-family="sans-serif" font-size="16" fill="#a1a1aa" text-anchor="middle">${sub}</text>
+        <rect x="90" y="70" width="620" height="360" rx="22" fill="#5c616c" fill-opacity="0.65" stroke="#ffffff" stroke-opacity="0.28" stroke-width="2"/>
+        <circle cx="630" cy="140" r="46" fill="#a1a1aa" fill-opacity="0.45" stroke="#ffffff" stroke-opacity="0.3"/>
+        <text x="400" y="245" font-family="sans-serif" font-weight="bold" font-size="30" fill="#ffffff" text-anchor="middle">${label}</text>
+        <text x="400" y="288" font-family="sans-serif" font-size="16" fill="#e4e4e7" text-anchor="middle">${sub}</text>
       </svg>`;
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
-      const defaultProjects = [
+      const projects = [
         {
           id: 1,
-          title: "پلتفرم مدرن استودیو معماری",
-          category: "طراحی وب",
+          title: "طراحی لوگوتایپ و بنر کانال «پیکو» (Pico Graph)",
+          category: "گرافیک و برندینگ",
           description:
-            "طراحی و کدنویسی وب‌سایت معرفی پروژه‌های معماری با تمرکز بر فضای خالی هوشمند، تایپوگرافی مدرن و انیمیشن‌های نرم.",
-          image: makeRedGraySVG("ARCHITECTURE WEB", "HTML / CSS / JS"),
-          link: "",
+            "در این پروژه، لوگوتایپ اختصاصی «پیکو» به‌صورت وکتور و خوانا طراحی شده و سپس روی یک بنر استاندارد کانال (مناسب نمایش در موبایل، دسکتاپ و تلویزیون) پیاده‌سازی شده است.\n\nدر نوار مرکزی بنر، تصویر چهره با نورپردازی آبی‌فیروزه‌ای در مرکز قرار گرفته تا نگاه مخاطب بلافاصله به نقطه کانونی جذب شود. لوگوتایپ فارسی «پیکو» در سمت راست و نشان انگلیسی «Pico Graph» در سمت چپ چیدمان شده‌اند. برای بخش‌های بالا و پایین بنر هم از انعکاس و محوشدگی ملایم طرح اصلی استفاده شده تا در صفحه‌نمایش‌های بزرگ کادر تصویر خالی یا بریده دیده نشود.",
+          imageCandidates: [
+            "pico-banner.jpg",
+            "pico-banner.png",
+            "pico-banner.jpeg",
+            "pico-banner.webp",
+          ],
+          fallbackImage: makeGraySVG(
+            "PICO GRAPH",
+            "Put pico-banner.jpg or .png next to HTML",
+          ),
+          extraCandidates: [
+            "pico-logo.jpg",
+            "pico-logo.png",
+            "pico-logo.jpeg",
+            "pico-logo.webp",
+          ],
         },
         {
           id: 2,
-          title: "هویت بصری و پکیجینگ برند Dark Roast",
-          category: "گرافیک و برندینگ",
+          title: "مجموعه پوسترهای نمایشگاه مینیمال",
+          category: "طراحی بصری",
           description:
-            "طراحی لوگوتایپ وکتور در ایلاستریتور به همراه موکاپ‌های تبلیغاتی و اصلاح رنگ تخصصی در فتوشاپ.",
-          image: makeRedGraySVG("BRAND IDENTITY", "Photoshop & Illustrator"),
-          link: "",
-        },
-        {
-          id: 3,
-          title: "رابط کاربری اپلیکیشن مدیریت پروژه",
-          category: "رابط کاربری",
-          description:
-            "طراحی سیستم دیزاین تیره با کنتراست استاندارد، کارت‌های شیشه‌ای و تجربه کاربری سریع برای تیم‌های نرم‌افزاری.",
-          image: makeRedGraySVG("DASHBOARD UI/UX", "Design System & Prototype"),
-          link: "",
+            "طراحی سری پوسترهای هنری با تمرکز بر تایپوگرافی مدرن، چیدمان شبکه‌ای و کنتراست خاکستری برای استفاده در فضاهای نمایشگاهی و شبکه‌های اجتماعی.",
+          imageCandidates: [
+            makeGraySVG("POSTER SERIES", "Visual Composition & Typography"),
+          ],
+          fallbackImage: "",
+          extraCandidates: [],
         },
       ];
 
-      let projects = loadProjects();
       let currentFilter = "همه";
-      let uploadedImageData = "";
-
-      function loadProjects() {
-        try {
-          const saved = localStorage.getItem(STORAGE_KEY);
-          return saved ? JSON.parse(saved) : [...defaultProjects];
-        } catch (e) {
-          return [...defaultProjects];
-        }
-      }
-
-      function saveProjects() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-        } catch (e) {
-          alert(
-            "حافظه مرورگر پر شده است. لطفاً چند نمونه‌کار قدیمی را حذف کنید.",
-          );
-        }
-      }
 
       function escapeHtml(str) {
         const div = document.createElement("div");
         div.textContent = str;
         return div.innerHTML;
+      }
+
+      function setupImageFallback(imgEl, candidates, fallbackSrc, hideOnFail) {
+        let idx = 0;
+        function tryNext() {
+          if (idx < candidates.length) {
+            imgEl.src = candidates[idx++];
+          } else if (fallbackSrc) {
+            imgEl.onerror = null;
+            imgEl.src = fallbackSrc;
+          } else if (hideOnFail) {
+            imgEl.onerror = null;
+            imgEl.style.display = "none";
+          }
+        }
+        imgEl.onerror = tryNext;
+        tryNext();
       }
 
       function renderProjects() {
@@ -1577,25 +1025,18 @@
             ? projects
             : projects.filter((p) => p.category === currentFilter);
 
-        if (filtered.length === 0) {
-          grid.innerHTML = `
-          <div class="empty-state glass">
-            <p style="margin-bottom: 18px;">در این دسته‌بندی هنوز نمونه‌کاری ثبت نشده است.</p>
-            <button class="btn btn-red" onclick="openAddModal()">+ افزودن اولین پروژه</button>
-          </div>
-        `;
-          return;
-        }
-
         grid.innerHTML = filtered
           .map(
             (project) => `
         <article class="card glass" onclick="openViewModal(${project.id})">
-          <img class="card-thumb" src="${project.image}" alt="${escapeHtml(project.title)}" loading="lazy" />
+          <img
+            class="card-thumb"
+            id="thumb-${project.id}"
+            alt="${escapeHtml(project.title)}"
+          />
           <div class="card-body">
             <div class="card-meta">
               <span class="card-cat">${escapeHtml(project.category)}</span>
-              <button class="delete-btn" title="حذف پروژه" onclick="deleteProject(event, ${project.id})">✕</button>
             </div>
             <h3 class="card-title">${escapeHtml(project.title)}</h3>
             <p class="card-desc">${escapeHtml(project.description)}</p>
@@ -1604,6 +1045,18 @@
       `,
           )
           .join("");
+
+        filtered.forEach((project) => {
+          const imgEl = document.getElementById(`thumb-${project.id}`);
+          if (imgEl) {
+            setupImageFallback(
+              imgEl,
+              project.imageCandidates,
+              project.fallbackImage,
+              false,
+            );
+          }
+        });
       }
 
       document
@@ -1618,108 +1071,30 @@
           renderProjects();
         });
 
-      function compressImage(file, maxWidth = 1100, quality = 0.82) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const img = new Image();
-            img.onload = () => {
-              const canvas = document.createElement("canvas");
-              let width = img.width;
-              let height = img.height;
-              if (width > maxWidth) {
-                height = Math.round((height * maxWidth) / width);
-                width = maxWidth;
-              }
-              canvas.width = width;
-              canvas.height = height;
-              const ctx = canvas.getContext("2d");
-              ctx.drawImage(img, 0, 0, width, height);
-              resolve(canvas.toDataURL("image/webp", quality));
-            };
-            img.onerror = reject;
-            img.src = e.target.result;
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      document
-        .getElementById("imageInput")
-        .addEventListener("change", async (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          try {
-            uploadedImageData = await compressImage(file);
-            const preview = document.getElementById("previewImg");
-            preview.src = uploadedImageData;
-            preview.style.display = "block";
-            document.getElementById("uploadText").textContent =
-              "تغییر تصویر انتخاب‌شده";
-          } catch (err) {
-            alert("خطا در خواندن تصویر.");
-          }
-        });
-
-      document.getElementById("projectForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!uploadedImageData) {
-          alert("لطفاً یک تصویر انتخاب کنید.");
-          return;
-        }
-
-        const newProject = {
-          id: Date.now(),
-          title: document.getElementById("titleInput").value.trim(),
-          category: document.getElementById("categoryInput").value,
-          description: document.getElementById("descInput").value.trim(),
-          link: document.getElementById("linkInput").value.trim(),
-          image: uploadedImageData,
-        };
-
-        projects.unshift(newProject);
-        saveProjects();
-        renderProjects();
-        closeAddModal();
-        e.target.reset();
-        uploadedImageData = "";
-        document.getElementById("previewImg").style.display = "none";
-        document.getElementById("uploadText").textContent =
-          "برای انتخاب تصویر کلیک کنید (JPG, PNG, WebP)";
-      });
-
-      function deleteProject(event, id) {
-        event.stopPropagation();
-        if (!confirm("این پروژه حذف شود؟")) return;
-        projects = projects.filter((p) => p.id !== id);
-        saveProjects();
-        renderProjects();
-      }
-
-      function openAddModal() {
-        document.getElementById("addModal").classList.add("open");
-      }
-
-      function closeAddModal() {
-        document.getElementById("addModal").classList.remove("open");
-      }
-
       function openViewModal(id) {
         const project = projects.find((p) => p.id === id);
         if (!project) return;
         document.getElementById("viewTitle").textContent = project.title;
-        document.getElementById("viewImg").src = project.image;
+
+        const imgEl = document.getElementById("viewImg");
+        setupImageFallback(
+          imgEl,
+          project.imageCandidates,
+          project.fallbackImage,
+          false,
+        );
+
+        const extraEl = document.getElementById("viewExtraImg");
+        if (project.extraCandidates && project.extraCandidates.length > 0) {
+          extraEl.style.display = "block";
+          setupImageFallback(extraEl, project.extraCandidates, "", true);
+        } else {
+          extraEl.style.display = "none";
+          extraEl.src = "";
+        }
+
         document.getElementById("viewCat").textContent = project.category;
         document.getElementById("viewDesc").textContent = project.description;
-
-        const linkEl = document.getElementById("viewLink");
-        if (project.link) {
-          linkEl.href = project.link;
-          linkEl.style.display = "inline-flex";
-        } else {
-          linkEl.style.display = "none";
-        }
         document.getElementById("viewModal").classList.add("open");
       }
 
@@ -1727,17 +1102,12 @@
         document.getElementById("viewModal").classList.remove("open");
       }
 
-      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
-        overlay.addEventListener("click", (e) => {
-          if (e.target === overlay) overlay.classList.remove("open");
-        });
+      document.getElementById("viewModal").addEventListener("click", (e) => {
+        if (e.target.id === "viewModal") closeViewModal();
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closeAddModal();
-          closeViewModal();
-        }
+        if (e.key === "Escape") closeViewModal();
       });
 
       renderProjects();
