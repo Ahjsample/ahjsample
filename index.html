@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>استودیو خلاقیت | طراحی و توسعه وب</title>
+
+    <style>
+      :root {
+        --bg-main: #0c0d10;
+        --bg-surface: #14151a;
+        --glass-bg: rgba(28, 30, 36, 0.55);
+        --glass-bg-hover: rgba(40, 42, 50, 0.7);
+        --glass-border: rgba(161, 161, 170, 0.14);
+        --glass-border-hover: rgba(185, 28, 28, 0.45);
+        --text-main: #f4f4f5;
+        --text-secondary: #a1a1aa;
+        --text-muted: #71717a;
+        --red-deep: #450a0a;
+        --red-dark: #7f1d1d;
+        --red-mid: #991b1b;
+        --red-accent: #b91c1c;
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          "Vazirmatn",
+          Tahoma,
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        min-height: 100vh;
+        overflow-x: hidden;
+        line-height: 1.8;
+        position: relative;
+      }
+
+      /* پس‌زمینه نوری طوسی و قرمز تیره */
+      .ambient-bg {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      .orb-red-1 {
+        width: 720px;
+        height: 720px;
+        background: radial-gradient(
+          circle,
+          rgba(127, 29, 29, 0.34) 0%,
+          rgba(127, 29, 29, 0) 68%
+        );
+        top: -220px;
+        left: -140px;
+      }
+
+      .orb-gray-1 {
+        width: 680px;
+        height: 680px;
+        background: radial-gradient(
+          circle,
+          rgba(113, 113, 122, 0.22) 0%,
+          rgba(113, 113, 122, 0) 68%
+        );
+        top: 15%;
+        right: -180px;
+      }
+
+      .orb-red-2 {
+        width: 640px;
+        height: 640px;
+        background: radial-gradient(
+          circle,
+          rgba(153, 27, 27, 0.24) 0%,
+          rgba(153, 27, 27, 0) 70%
+        );
+        bottom: -200px;
+        right: 15%;
+      }
+
+      .grid-pattern {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: radial-gradient(
+          rgba(161, 161, 170, 0.08) 1px,
+          transparent 1px
+        );
+        background-size: 32px 32px;
+      }
+
+      .glass {
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      /* نوار ناوبری */
+      header {
+        position: sticky;
+        top: 24px;
+        z-index: 50;
+        margin-top: 24px;
+      }
+
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 28px;
+        border-radius: 999px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--text-main);
+        text-decoration: none;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--red-accent);
+        box-shadow: 0 0 12px rgba(185, 28, 28, 0.8);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.92rem;
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover {
+        color: var(--text-main);
+      }
+
+      /* دکمه‌ها */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        text-decoration: none;
+        border: 1px solid var(--glass-border);
+        color: var(--text-main);
+        background: rgba(63, 63, 70, 0.35);
+      }
+
+      .btn:hover {
+        background: rgba(82, 82, 91, 0.55);
+        border-color: rgba(212, 212, 216, 0.35);
+        transform: translateY(-2px);
+      }
+
+      .btn-red {
+        background: linear-gradient(
+          135deg,
+          rgba(127, 29, 29, 0.85),
+          rgba(153, 27, 27, 0.75)
+        );
+        border-color: rgba(185, 28, 28, 0.6);
+        color: #fafafa;
+        box-shadow: 0 6px 24px rgba(127, 29, 29, 0.35);
+      }
+
+      .btn-red:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(153, 27, 27, 0.95),
+          rgba(185, 28, 28, 0.85)
+        );
+        border-color: rgba(220, 38, 38, 0.7);
+        box-shadow: 0 10px 30px rgba(153, 27, 27, 0.5);
+      }
+
+      /* بخش اول (Hero) */
+      .hero {
+        padding: 88px 0 96px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 64px;
+        min-height: 78vh;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        background: rgba(39, 39, 42, 0.65);
+        border: 1px solid rgba(153, 27, 27, 0.45);
+        margin-bottom: 24px;
+      }
+
+      .hero-badge span {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--red-accent);
+      }
+
+      .hero h1 {
+        font-size: 3.1rem;
+        font-weight: 800;
+        line-height: 1.35;
+        margin-bottom: 22px;
+        letter-spacing: -0.5px;
+      }
+
+      .hero h1 em {
+        font-style: normal;
+        color: #d4d4d8;
+        border-bottom: 3px solid var(--red-mid);
+        padding-bottom: 2px;
+      }
+
+      .hero-desc {
+        color: var(--text-secondary);
+        font-size: 1.08rem;
+        max-width: 580px;
+        margin-bottom: 36px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 52px;
+      }
+
+      .stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        padding-top: 32px;
+        border-top: 1px solid rgba(161, 161, 170, 0.14);
+      }
+
+      .stat-item strong {
+        display: block;
+        font-size: 1.65rem;
+        font-weight: 700;
+      }
+
+      .stat-item strong span {
+        color: var(--red-accent);
+      }
+
+      .stat-item small {
+        color: var(--text-muted);
+        font-size: 0.86rem;
+      }
+
+      /* ========= صحنه سه‌بعدی لوگوها (مدل Clay Bezel شبیه عکس نمونه) ========= */
+      .stage-3d {
+        position: relative;
+        height: 480px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .stage-backdrop {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: var(--radius-xl);
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .stage-glow {
+        position: absolute;
+        width: 360px;
+        height: 360px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(153, 27, 27, 0.34) 0%,
+          rgba(63, 63, 70, 0.14) 48%,
+          transparent 72%
+        );
+        pointer-events: none;
+      }
+
+      .stage-hint {
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        white-space: nowrap;
+        font-size: 0.78rem;
+        color: var(--text-secondary);
+        background: rgba(16, 17, 22, 0.84);
+        padding: 6px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--glass-border);
+        pointer-events: none;
+      }
+
+      .logo-slot {
+        position: absolute;
+        z-index: 2;
+        perspective: 900px;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .slot-ps {
+        top: 42px;
+        right: 48px;
+      }
+
+      .slot-vsc {
+        top: 152px;
+        left: 42px;
+      }
+
+      .slot-ai {
+        bottom: 58px;
+        right: 78px;
+      }
+
+      .clay-icon-3d {
+        position: relative;
+        width: 134px;
+        height: 134px;
+        transform-style: preserve-3d;
+        cursor: grab;
+        will-change: transform;
+      }
+
+      .clay-icon-3d:active {
+        cursor: grabbing;
+      }
+
+      .clay-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 134px;
+        height: 134px;
+        border-radius: 34px;
+        pointer-events: none;
+      }
+
+      /* کف گودافتاده داخل قاب */
+      .clay-well {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 114px;
+        height: 114px;
+        border-radius: 26px;
+        background: radial-gradient(
+          circle at 32% 28%,
+          #521114 0%,
+          #2a0a0d 55%,
+          #16090b 100%
+        );
+        box-shadow:
+          inset 0 10px 18px rgba(0, 0, 0, 0.72),
+          inset 0 -4px 8px rgba(185, 28, 28, 0.2);
+        transform: translateZ(2px);
+        pointer-events: none;
+      }
+
+      /* لایه‌های قاب برجسته بیرونی (SVG توخالی) */
+      .clay-bezel-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 134px;
+        height: 134px;
+        pointer-events: none;
+      }
+
+      /* لایه‌های حروف/نماد برجسته سه‌بعدی */
+      .clay-symbol-layer {
+        position: absolute;
+        top: 23px;
+        left: 23px;
+        width: 88px;
+        height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      /* پشت آیکون هنگام چرخش ۱۸۰ درجه */
+      .clay-back {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 134px;
+        height: 134px;
+        border-radius: 34px;
+        background: radial-gradient(circle at 35% 30%, #3a1214, #18181b 75%);
+        border: 2px solid rgba(153, 27, 27, 0.5);
+        transform: rotateY(180deg) translateZ(13px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .clay-back::after {
+        content: "";
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        border: 3px solid rgba(185, 28, 28, 0.45);
+        background: rgba(69, 10, 10, 0.35);
+      }
+
+      .icon-shadow {
+        position: absolute;
+        width: 108px;
+        height: 22px;
+        bottom: -30px;
+        left: 13px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 0, 0, 0.65) 0%,
+          transparent 72%
+        );
+        pointer-events: none;
+      }
+
+      /* بخش‌ها و فاصله‌گذاری گسترده */
+      .section-space {
+        padding: 72px 0;
+      }
+
+      .section-head {
+        margin-bottom: 48px;
+        max-width: 680px;
+      }
+
+      .section-kicker {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--red-accent);
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .section-subtitle {
+        color: var(--text-secondary);
+        font-size: 1rem;
+      }
+
+      /* کارت‌های تخصص */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      .service-card {
+        padding: 36px 30px;
+        border-radius: var(--radius-lg);
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          background 0.3s ease;
+      }
+
+      .service-card:hover {
+        transform: translateY(-6px);
+        background: var(--glass-bg-hover);
+        border-color: var(--glass-border-hover);
+      }
+
+      .service-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: rgba(127, 29, 29, 0.25);
+        border: 1px solid rgba(185, 28, 28, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.15rem;
+        color: #f4f4f5;
+        margin-bottom: 24px;
+      }
+
+      .service-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .service-card p {
+        color: var(--text-secondary);
+        font-size: 0.94rem;
+      }
+
+      /* بخش نمونه‌کارها */
+      .portfolio-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 36px;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .filter-btn {
+        padding: 10px 20px;
+        border-radius: 999px;
+        background: rgba(24, 24, 27, 0.6);
+        border: 1px solid var(--glass-border);
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-btn:hover {
+        color: var(--text-main);
+        border-color: rgba(161, 161, 170, 0.35);
+      }
+
+      .filter-btn.active {
+        color: #fafafa;
+        background: rgba(127, 29, 29, 0.55);
+        border-color: rgba(185, 28, 28, 0.7);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 32px;
+      }
+
+      .card {
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          background 0.3s ease,
+          border-color 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        background: var(--glass-bg-hover);
+        border-color: var(--glass-border-hover);
+      }
+
+      .card-thumb {
+        width: 100%;
+        height: 235px;
+        object-fit: cover;
+        display: block;
+        background: #18181b;
+        border-bottom: 1px solid var(--glass-border);
+      }
+
+      .card-body {
+        padding: 26px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .card-cat {
+        font-size: 0.78rem;
+        color: #e4e4e7;
+        background: rgba(127, 29, 29, 0.38);
+        border: 1px solid rgba(185, 28, 28, 0.45);
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+
+      .delete-btn {
+        background: rgba(127, 29, 29, 0.25);
+        border: 1px solid rgba(185, 28, 28, 0.45);
+        color: #fca5a5;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 0.85rem;
+        opacity: 0;
+        transition: all 0.2s ease;
+      }
+
+      .card:hover .delete-btn {
+        opacity: 1;
+      }
+
+      .delete-btn:hover {
+        background: rgba(185, 28, 28, 0.6);
+        color: #fff;
+      }
+
+      .card-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .card-desc {
+        font-size: 0.92rem;
+        color: var(--text-secondary);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 72px 24px;
+        border-radius: var(--radius-lg);
+        color: var(--text-secondary);
+      }
+
+      /* بنر تماس با ما */
+      .cta-banner {
+        padding: 64px 48px;
+        border-radius: var(--radius-xl);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        background: linear-gradient(
+          135deg,
+          rgba(28, 30, 36, 0.72),
+          rgba(69, 10, 10, 0.35)
+        );
+      }
+
+      .cta-banner h2 {
+        font-size: 1.9rem;
+        margin-bottom: 10px;
+      }
+
+      .cta-banner p {
+        color: var(--text-secondary);
+        max-width: 540px;
+      }
+
+      /* مودال‌ها */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: rgba(9, 9, 11, 0.8);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .modal-overlay.open {
+        display: flex;
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 540px;
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: rgba(20, 21, 26, 0.94);
+      }
+
+      .modal-lg {
+        max-width: 760px;
+      }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+      }
+
+      .modal-header h2 {
+        font-size: 1.25rem;
+      }
+
+      .close-btn {
+        background: rgba(63, 63, 70, 0.45);
+        border: 1px solid var(--glass-border);
+        color: var(--text-main);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .close-btn:hover {
+        background: rgba(153, 27, 27, 0.6);
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+
+      .form-group label {
+        display: block;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: var(--radius-sm);
+        background: rgba(39, 39, 42, 0.5);
+        border: 1px solid var(--glass-border);
+        color: var(--text-main);
+        font-size: 0.94rem;
+        outline: none;
+      }
+
+      .form-control:focus {
+        border-color: var(--red-accent);
+      }
+
+      select.form-control option {
+        background: #18181b;
+        color: #f4f4f5;
+      }
+
+      textarea.form-control {
+        resize: vertical;
+        min-height: 92px;
+      }
+
+      .upload-box {
+        display: block;
+        border: 1.5px dashed rgba(161, 161, 170, 0.35);
+        border-radius: var(--radius-sm);
+        padding: 24px;
+        text-align: center;
+        cursor: pointer;
+        background: rgba(24, 24, 27, 0.4);
+        color: var(--text-secondary);
+      }
+
+      .upload-box:hover {
+        border-color: var(--red-accent);
+        background: rgba(39, 39, 42, 0.45);
+      }
+
+      .upload-box input {
+        display: none;
+      }
+
+      .preview-img {
+        max-width: 100%;
+        max-height: 190px;
+        border-radius: 10px;
+        margin: 14px auto 0;
+        display: none;
+        object-fit: cover;
+      }
+
+      .view-img {
+        width: 100%;
+        max-height: 430px;
+        object-fit: cover;
+        border-radius: var(--radius-sm);
+        margin-bottom: 22px;
+        border: 1px solid var(--glass-border);
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 0;
+        margin-top: 40px;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        border-top: 1px solid rgba(161, 161, 170, 0.12);
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 48px 0 56px;
+          gap: 44px;
+        }
+        .hero h1 {
+          font-size: 2.3rem;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 0 20px;
+        }
+        .stage-3d {
+          height: 420px;
+        }
+        .logo-slot {
+          transform: scale(0.84);
+        }
+        .slot-ps {
+          top: 30px;
+          right: 12px;
+        }
+        .slot-vsc {
+          top: 132px;
+          left: 10px;
+        }
+        .slot-ai {
+          bottom: 52px;
+          right: 20px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .cta-banner {
+          padding: 40px 24px;
+        }
+        .delete-btn {
+          opacity: 1;
+        }
+      }
+    </style>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+  </head>
+  <body>
+    <div class="ambient-bg">
+      <div class="orb orb-red-1"></div>
+      <div class="orb orb-gray-1"></div>
+      <div class="orb orb-red-2"></div>
+    </div>
+    <div class="grid-pattern"></div>
+
+    <!-- هدر -->
+    <header class="container">
+      <nav class="navbar glass">
+        <a href="#" class="brand">
+          <span class="brand-dot"></span>
+          استودیو طراحی Ahj
+        </a>
+
+        <div class="nav-links">
+          <a href="#expertise">تخصص‌ها</a>
+          <a href="#portfolio">نمونه‌کارها</a>
+          <a href="#contact">همکاری</a>
+        </div>
+
+        <button class="btn btn-red" onclick="openAddModal()">
+          + افزودن پروژه
+        </button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- بخش معرفی و آیکون‌های سه‌بعدی -->
+      <section class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span></span>
+            طراحی گرافیک، UI/UX و توسعه وب
+          </div>
+          <h1>
+            تلفیق <em>هنر بصری</em> و<br />
+            دقت در مهندسی کد
+          </h1>
+          <p class="hero-desc">
+            من ایده‌های خام را به هویت‌های بصری ماندگار و وب‌سایت‌های سریع و
+            مدرن تبدیل می‌کنم. از اتود اولیه و طراحی گرافیک در فتوشاپ و
+            ایلاستریتور تا پیاده‌سازی تمیز و استاندارد در VS Code.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn btn-red">مشاهده گالری پروژه‌ها</a>
+            <a href="#contact" class="btn">گفتگو درباره پروژه جدید</a>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <strong>۴۰<span>+</span></strong>
+              <small>پروژه تکمیل‌شده</small>
+            </div>
+            <div class="stat-item">
+              <strong>۴<span>+</span></strong>
+              <small>سال تجربه تخصصی</small>
+            </div>
+            <div class="stat-item">
+              <strong>۱۰۰<span>٪</span></strong>
+              <small>تمرکز بر جزئیات و کیفیت</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ویترین سه‌بعدی تعاملی -->
+        <div class="stage-3d" id="stage3d">
+          <div class="stage-backdrop glass">
+            <div class="stage-glow"></div>
+          </div>
+
+          <div class="logo-slot slot-ps">
+            <div class="clay-icon-3d" id="cubePs"></div>
+            <div class="icon-shadow"></div>
+          </div>
+
+          <div class="logo-slot slot-vsc">
+            <div class="clay-icon-3d" id="cubeVsc"></div>
+            <div class="icon-shadow"></div>
+          </div>
+
+          <div class="logo-slot slot-ai">
+            <div class="clay-icon-3d" id="cubeAi"></div>
+            <div class="icon-shadow"></div>
+          </div>
+
+          <div class="stage-hint">
+            روی هر لوگو دست بزنید و به چپ، راست، بالا یا پایین بچرخانید
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش تخصص‌ها -->
+      <section id="expertise" class="section-space">
+        <div class="section-head">
+          <span class="section-kicker">حوزه‌های تخصصی</span>
+          <h2 class="section-title">از کانسپت گرافیکی تا کدنویسی نهایی</h2>
+          <p class="section-subtitle">
+            ترکیب مهارت در ابزارهای طراحی و برنامه‌نویسی باعث می‌شود خروجی نهایی
+            دقیقاً مطابق با طرح و بدون افت کیفیت پیاده‌سازی شود.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card glass">
+            <div class="service-icon">Ps</div>
+            <h3>طراحی بصری و رتوش حرفه‌ای</h3>
+            <p>
+              ساخت پوسترها، کاورهای تبلیغاتی، ترکیب‌بندی تصاویر و طراحی رابط‌های
+              کاربری چشم‌نواز با جزئیات دقیق در فتوشاپ.
+            </p>
+          </div>
+
+          <div class="service-card glass">
+            <div class="service-icon">Ai</div>
+            <h3>هویت برند و طراحی وکتور</h3>
+            <p>
+              طراحی لوگو، آیکون‌های اختصاصی، تایپوگرافی و ست اداری مقیاس‌پذیر با
+              خطوط تمیز و استانداردهای چاپ و دیجیتال.
+            </p>
+          </div>
+
+          <div class="service-card glass">
+            <div class="service-icon">&lt;/&gt;</div>
+            <h3>توسعه وب مدرن</h3>
+            <p>
+              پیاده‌سازی وب‌سایت‌های ریسپانسیو، سریع و تعاملی با کدنویسی تمیز،
+              انیمیشن‌های نرم و تجربه کاربری بی‌نقص.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- بخش نمونه‌کارها -->
+      <section id="portfolio" class="section-space">
+        <div class="section-head">
+          <span class="section-kicker">آرشیو آثار</span>
+          <h2 class="section-title">گزیده پروژه‌ها و نمونه‌کارها</h2>
+          <p class="section-subtitle">
+            روی هر پروژه کلیک کنید تا تصویر کامل و جزئیات آن را ببینید، یا پروژه
+            جدیدی به گالری خود اضافه کنید.
+          </p>
+        </div>
+
+        <div class="portfolio-bar">
+          <div class="filters" id="filterContainer">
+            <button class="filter-btn active" data-filter="همه">
+              همه آثار
+            </button>
+            <button class="filter-btn" data-filter="طراحی وب">طراحی وب</button>
+            <button class="filter-btn" data-filter="گرافیک و برندینگ">
+              گرافیک و برندینگ
+            </button>
+            <button class="filter-btn" data-filter="رابط کاربری">
+              رابط کاربری
+            </button>
+          </div>
+
+          <button class="btn" onclick="openAddModal()">
+            + آپلود نمونه‌کار جدید
+          </button>
+        </div>
+
+        <div class="grid" id="portfolioGrid"></div>
+      </section>
+
+      <!-- بخش دعوت به همکاری -->
+      <section id="contact" class="section-space">
+        <div class="cta-banner glass">
+          <div>
+            <h2>پروژه‌ای در ذهن دارید؟ بیایید خلقش کنیم.</h2>
+            <p>
+              برای سفارش طراحی سایت، هویت بصری برند یا همکاری در پروژه‌های
+              خلاقانه می‌توانید مستقیماً با من در ارتباط باشید.
+            </p>
+          </div>
+          <div style="display: flex; gap: 14px; flex-wrap: wrap">
+            <a href="mailto:hello@example.com" class="btn btn-red"
+              >ارسال ایمیل</a
+            >
+            <a href="#" class="btn">بازگشت به بالا ↑</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <p>طراحی و توسعه با تم طوسی و قرمز تیره © ۲۰۲۶ — تمامی حقوق محفوظ است</p>
+    </footer>
+
+    <!-- مودال افزودن نمونه‌کار -->
+    <div class="modal-overlay" id="addModal">
+      <div class="modal glass">
+        <div class="modal-header">
+          <h2>افزودن نمونه‌کار جدید</h2>
+          <button class="close-btn" onclick="closeAddModal()">✕</button>
+        </div>
+        <form id="projectForm">
+          <div class="form-group">
+            <label>تصویر پروژه</label>
+            <label class="upload-box">
+              <input type="file" id="imageInput" accept="image/*" required />
+              <span id="uploadText"
+                >برای انتخاب تصویر کلیک کنید (JPG, PNG, WebP)</span
+              >
+              <img id="previewImg" class="preview-img" alt="پیش‌نمایش" />
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label for="titleInput">عنوان پروژه</label>
+            <input
+              type="text"
+              id="titleInput"
+              class="form-control"
+              placeholder="مثلاً: طراحی وب‌سایت فروشگاهی"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="categoryInput">دسته‌بندی</label>
+            <select id="categoryInput" class="form-control">
+              <option value="طراحی وب">طراحی وب</option>
+              <option value="گرافیک و برندینگ">گرافیک و برندینگ</option>
+              <option value="رابط کاربری">رابط کاربری</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="descInput">توضیحات پروژه</label>
+            <textarea
+              id="descInput"
+              class="form-control"
+              placeholder="هدف پروژه، ابزارهای استفاده‌شده و نتیجه..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="linkInput">لینک مشاهده (اختیاری)</label>
+            <input
+              type="url"
+              id="linkInput"
+              class="form-control"
+              placeholder="https://example.com"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-red"
+            style="width: 100%; margin-top: 8px"
+          >
+            ثبت و نمایش در گالری
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- مودال نمایش جزئیات -->
+    <div class="modal-overlay" id="viewModal">
+      <div class="modal modal-lg glass">
+        <div class="modal-header">
+          <h2 id="viewTitle">عنوان پروژه</h2>
+          <button class="close-btn" onclick="closeViewModal()">✕</button>
+        </div>
+        <img id="viewImg" class="view-img" src="" alt="" />
+        <div style="margin-bottom: 14px">
+          <span id="viewCat" class="card-cat">دسته‌بندی</span>
+        </div>
+        <p
+          id="viewDesc"
+          style="
+            color: var(--text-secondary);
+            margin-bottom: 26px;
+            white-space: pre-line;
+          "
+        ></p>
+        <a
+          id="viewLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-red"
+          style="display: none"
+          >مشاهده نسخه آنلاین ↗</a
+        >
+      </div>
+    </div>
+
+    <script>
+      /* ========= ۱. اسکرول نرم سینمایی (Locomotion Smooth Scroll) ========= */
+      function easeInOutQuart(t) {
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      }
+
+      let scrollAnimId = null;
+
+      function smoothScrollTo(targetY, duration = 1250) {
+        if (scrollAnimId) cancelAnimationFrame(scrollAnimId);
+        const startY = window.scrollY || window.pageYOffset || 0;
+        const diff = targetY - startY;
+        const startTime = performance.now();
+
+        function step(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeInOutQuart(progress);
+          window.scrollTo(0, startY + diff * eased);
+          if (progress < 1) {
+            scrollAnimId = requestAnimationFrame(step);
+          } else {
+            scrollAnimId = null;
+          }
+        }
+
+        scrollAnimId = requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          const href = anchor.getAttribute("href");
+          e.preventDefault();
+          if (href === "#") {
+            smoothScrollTo(0, 1250);
+            return;
+          }
+          const target = document.querySelector(href);
+          if (!target) return;
+          const headerOffset = 92;
+          const targetPos =
+            target.getBoundingClientRect().top +
+            (window.scrollY || window.pageYOffset) -
+            headerOffset;
+          smoothScrollTo(Math.max(0, targetPos), 1300);
+        });
+      });
+
+      /* ========= ۲. ساخت آیکون‌های سه‌بعدی با قاب برجسته و حروف اکسترود شده (شبیه عکس نمونه) ========= */
+      function getSymbolSVG(type, fillColor, strokeColor, isFront) {
+        if (type === "ps" || type === "ai") {
+          const label = type === "ps" ? "Ps" : "Ai";
+          return `
+          <svg viewBox="0 0 100 100" width="88" height="88">
+            <text x="50" y="69" text-anchor="middle"
+              font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
+              font-weight="900" font-size="54" letter-spacing="-2.5"
+              fill="${fillColor}"
+              stroke="${strokeColor}"
+              stroke-width="${isFront ? "2.5" : "3.5"}"
+              stroke-linejoin="round"
+              paint-order="stroke">${label}</text>
+          </svg>
+        `;
+        }
+
+        // لوگوی سه‌بعدی VS Code
+        if (isFront) {
+          return `
+          <svg viewBox="0 0 100 100" width="82" height="82">
+            <path d="M74 89 L13 38 L22 30 L74 69 Z" fill="#a1a1aa" stroke="#a1a1aa" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M74 11 L13 62 L22 70 L74 31 Z" fill="#e4e4e7" stroke="#e4e4e7" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M74 11 L90 19 L90 81 L74 89 Z" fill="#fafafa" stroke="#fafafa" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        `;
+        }
+
+        return `
+        <svg viewBox="0 0 100 100" width="82" height="82">
+          <path d="M74 89 L13 38 L22 30 L74 69 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M74 11 L13 62 L22 70 L74 31 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M74 11 L90 19 L90 81 L74 89 Z" fill="${fillColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      `;
+      }
+
+      function getBezelSVG(idPrefix, isTopFace, layerColor) {
+        if (!isTopFace) {
+          return `
+          <svg viewBox="0 0 134 134" width="134" height="134">
+            <rect x="8" y="8" width="118" height="118" rx="28" fill="none" stroke="${layerColor}" stroke-width="15"/>
+          </svg>
+        `;
+        }
+        return `
+        <svg viewBox="0 0 134 134" width="134" height="134">
+          <defs>
+            <linearGradient id="${idPrefix}RimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#dc2626"/>
+              <stop offset="45%" stop-color="#991b1b"/>
+              <stop offset="100%" stop-color="#52525b"/>
+            </linearGradient>
+          </defs>
+          <!-- بدنه پف‌دار قاب بیرونی -->
+          <rect x="8" y="8" width="118" height="118" rx="28" fill="none" stroke="url(#${idPrefix}RimGrad)" stroke-width="15"/>
+          <!-- خط نور ملایم لبه بالایی قاب برای حس سه‌بعدی رسی -->
+          <rect x="7" y="7" width="120" height="120" rx="29" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+        </svg>
+      `;
+      }
+
+      function buildClay3DIcon(elementId, type) {
+        const el = document.getElementById(elementId);
+        let html = `<div class="clay-back"></div>`;
+
+        // ۱. بدنه ضخیم پشتی آیکون (از -12px تا +1px)
+        const bodySteps = 8;
+        for (let i = 0; i < bodySteps; i++) {
+          const z = -12 + (13 * i) / (bodySteps - 1);
+          const shade = i < 3 ? "#1f1214" : i < 6 ? "#3b1114" : "#591417";
+          html += `<div class="clay-layer" style="transform: translateZ(${z.toFixed(1)}px); background: ${shade}; border: 1px solid rgba(161,161,170,0.08);"></div>`;
+        }
+
+        // ۲. کف گودافتاده وسط
+        html += `<div class="clay-well"></div>`;
+
+        // ۳. قاب برجسته بیرونی (از +3px تا +17px)
+        const bezelSteps = 7;
+        for (let i = 0; i < bezelSteps; i++) {
+          const z = 3 + (14 * i) / (bezelSteps - 1);
+          const isTop = i === bezelSteps - 1;
+          const rimShade = i < 2 ? "#450a0a" : i < 5 ? "#6d1316" : "#88181b";
+          html += `<div class="clay-bezel-layer" style="transform: translateZ(${z.toFixed(1)}px);">${getBezelSVG(elementId, isTop, rimShade)}</div>`;
+        }
+
+        // ۴. سایه نرم حروف روی کف گودافتاده
+        html += `<div class="clay-symbol-layer" style="transform: translate3d(3px, 5px, 3px); opacity: 0.55; filter: blur(1.5px);">${getSymbolSVG(type, "#09090b", "#09090b", false)}</div>`;
+
+        // ۵. اکستروژن سه‌بعدی حروف و نماد (از +4.5px تا +16.5px)
+        const symSteps = 8;
+        for (let i = 0; i < symSteps; i++) {
+          const z = 4.5 + (12 * i) / (symSteps - 1);
+          const isFront = i === symSteps - 1;
+          const sideFill = i < 3 ? "#52525b" : i < 6 ? "#71717a" : "#a1a1aa";
+          const fill = isFront ? "#f4f4f5" : sideFill;
+          const stroke = isFront ? "#fafafa" : sideFill;
+          html += `<div class="clay-symbol-layer" style="transform: translateZ(${z.toFixed(1)}px);">${getSymbolSVG(type, fill, stroke, isFront)}</div>`;
+        }
+
+        el.innerHTML = html;
+      }
+
+      buildClay3DIcon("cubePs", "ps");
+      buildClay3DIcon("cubeVsc", "vsc");
+      buildClay3DIcon("cubeAi", "ai");
+
+      /* ========= ۳. کنترل چرخش مستقل و حساس هر آیکون با لمس/موس (چپ، راست، بالا، پایین) ========= */
+      function setupInteractive3DIcon(elementId, initX, initY) {
+        const el = document.getElementById(elementId);
+        const state = {
+          rotX: initX,
+          rotY: initY,
+          velX: 0,
+          velY: 0,
+          hoverX: 0,
+          hoverY: 0,
+          targetHoverX: 0,
+          targetHoverY: 0,
+          isDragging: false,
+          lastX: 0,
+          lastY: 0,
+        };
+
+        // وقتی نشانگر یا انگشت روی آیکون گذاشته شد
+        el.addEventListener("pointerdown", (e) => {
+          state.isDragging = true;
+          state.lastX = e.clientX;
+          state.lastY = e.clientY;
+          state.velX = 0;
+          state.velY = 0;
+          el.setPointerCapture(e.pointerId);
+        });
+
+        el.addEventListener("pointermove", (e) => {
+          if (state.isDragging) {
+            const dx = e.clientX - state.lastX;
+            const dy = e.clientY - state.lastY;
+            state.lastX = e.clientX;
+            state.lastY = e.clientY;
+
+            // حساسیت بالا برای چرخش مستقیم چپ/راست و بالا/پایین
+            const sensitivity = 0.95;
+            state.velY = dx * sensitivity;
+            state.velX = -dy * sensitivity;
+
+            state.rotY += state.velY;
+            state.rotX += state.velX;
+          } else {
+            // واکنش سریع و حساس حتی با حرکت دادن موس روی همان آیکون
+            const rect = el.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            state.targetHoverY = nx * 42;
+            state.targetHoverX = -ny * 36;
+          }
+        });
+
+        function stopDrag() {
+          state.isDragging = false;
+        }
+
+        el.addEventListener("pointerup", stopDrag);
+        el.addEventListener("pointercancel", stopDrag);
+
+        el.addEventListener("pointerleave", () => {
+          if (!state.isDragging) {
+            state.targetHoverX = 0;
+            state.targetHoverY = 0;
+          }
+        });
+
+        return { el, state };
+      }
+
+      const interactiveIcons = [
+        setupInteractive3DIcon("cubePs", 15, -24),
+        setupInteractive3DIcon("cubeVsc", 12, 24),
+        setupInteractive3DIcon("cubeAi", -14, -20),
+      ];
+
+      function animateIconsLoop() {
+        for (const item of interactiveIcons) {
+          const s = item.state;
+
+          // اعمال لختی نرم بعد از رها کردن انگشت یا موس
+          if (!s.isDragging) {
+            s.rotY += s.velY;
+            s.rotX += s.velX;
+            s.velX *= 0.92;
+            s.velY *= 0.92;
+          }
+
+          // نرمی حرکت hover
+          s.hoverX += (s.targetHoverX - s.hoverX) * 0.16;
+          s.hoverY += (s.targetHoverY - s.hoverY) * 0.16;
+
+          const finalX = s.rotX + s.hoverX;
+          const finalY = s.rotY + s.hoverY;
+
+          item.el.style.transform = `rotateX(${finalX.toFixed(2)}deg) rotateY(${finalY.toFixed(2)}deg)`;
+        }
+        requestAnimationFrame(animateIconsLoop);
+      }
+
+      requestAnimationFrame(animateIconsLoop);
+
+      /* ========= ۴. مدیریت نمونه‌کارها ========= */
+      const STORAGE_KEY = "crimson_gray_portfolio_v2";
+
+      function makeRedGraySVG(label, sub) {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <radialGradient id="rg" cx="30%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#991b1b" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#14151a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="500" fill="#14151a"/>
+        <rect width="800" height="500" fill="url(#rg)"/>
+        <rect x="90" y="70" width="620" height="360" rx="22" fill="rgba(39,39,42,0.55)" stroke="rgba(185,28,28,0.45)" stroke-width="2"/>
+        <circle cx="630" cy="140" r="46" fill="rgba(127,29,29,0.45)" stroke="rgba(244,244,245,0.2)"/>
+        <text x="400" y="245" font-family="sans-serif" font-weight="bold" font-size="30" fill="#f4f4f5" text-anchor="middle">${label}</text>
+        <text x="400" y="288" font-family="sans-serif" font-size="16" fill="#a1a1aa" text-anchor="middle">${sub}</text>
+      </svg>`;
+        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+      }
+
+      const defaultProjects = [
+        {
+          id: 1,
+          title: "پلتفرم مدرن استودیو معماری",
+          category: "طراحی وب",
+          description:
+            "طراحی و کدنویسی وب‌سایت معرفی پروژه‌های معماری با تمرکز بر فضای خالی هوشمند، تایپوگرافی مدرن و انیمیشن‌های نرم.",
+          image: makeRedGraySVG("ARCHITECTURE WEB", "HTML / CSS / JS"),
+          link: "",
+        },
+        {
+          id: 2,
+          title: "هویت بصری و پکیجینگ برند Dark Roast",
+          category: "گرافیک و برندینگ",
+          description:
+            "طراحی لوگوتایپ وکتور در ایلاستریتور به همراه موکاپ‌های تبلیغاتی و اصلاح رنگ تخصصی در فتوشاپ.",
+          image: makeRedGraySVG("BRAND IDENTITY", "Photoshop & Illustrator"),
+          link: "",
+        },
+        {
+          id: 3,
+          title: "رابط کاربری اپلیکیشن مدیریت پروژه",
+          category: "رابط کاربری",
+          description:
+            "طراحی سیستم دیزاین تیره با کنتراست استاندارد، کارت‌های شیشه‌ای و تجربه کاربری سریع برای تیم‌های نرم‌افزاری.",
+          image: makeRedGraySVG("DASHBOARD UI/UX", "Design System & Prototype"),
+          link: "",
+        },
+      ];
+
+      let projects = loadProjects();
+      let currentFilter = "همه";
+      let uploadedImageData = "";
+
+      function loadProjects() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : [...defaultProjects];
+        } catch (e) {
+          return [...defaultProjects];
+        }
+      }
+
+      function saveProjects() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+        } catch (e) {
+          alert(
+            "حافظه مرورگر پر شده است. لطفاً چند نمونه‌کار قدیمی را حذف کنید.",
+          );
+        }
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function renderProjects() {
+        const grid = document.getElementById("portfolioGrid");
+        const filtered =
+          currentFilter === "همه"
+            ? projects
+            : projects.filter((p) => p.category === currentFilter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+          <div class="empty-state glass">
+            <p style="margin-bottom: 18px;">در این دسته‌بندی هنوز نمونه‌کاری ثبت نشده است.</p>
+            <button class="btn btn-red" onclick="openAddModal()">+ افزودن اولین پروژه</button>
+          </div>
+        `;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(
+            (project) => `
+        <article class="card glass" onclick="openViewModal(${project.id})">
+          <img class="card-thumb" src="${project.image}" alt="${escapeHtml(project.title)}" loading="lazy" />
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-cat">${escapeHtml(project.category)}</span>
+              <button class="delete-btn" title="حذف پروژه" onclick="deleteProject(event, ${project.id})">✕</button>
+            </div>
+            <h3 class="card-title">${escapeHtml(project.title)}</h3>
+            <p class="card-desc">${escapeHtml(project.description)}</p>
+          </div>
+        </article>
+      `,
+          )
+          .join("");
+      }
+
+      document
+        .getElementById("filterContainer")
+        .addEventListener("click", (e) => {
+          if (!e.target.classList.contains("filter-btn")) return;
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((btn) => btn.classList.remove("active"));
+          e.target.classList.add("active");
+          currentFilter = e.target.dataset.filter;
+          renderProjects();
+        });
+
+      function compressImage(file, maxWidth = 1100, quality = 0.82) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              let width = img.width;
+              let height = img.height;
+              if (width > maxWidth) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              }
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL("image/webp", quality));
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      document
+        .getElementById("imageInput")
+        .addEventListener("change", async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          try {
+            uploadedImageData = await compressImage(file);
+            const preview = document.getElementById("previewImg");
+            preview.src = uploadedImageData;
+            preview.style.display = "block";
+            document.getElementById("uploadText").textContent =
+              "تغییر تصویر انتخاب‌شده";
+          } catch (err) {
+            alert("خطا در خواندن تصویر.");
+          }
+        });
+
+      document.getElementById("projectForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!uploadedImageData) {
+          alert("لطفاً یک تصویر انتخاب کنید.");
+          return;
+        }
+
+        const newProject = {
+          id: Date.now(),
+          title: document.getElementById("titleInput").value.trim(),
+          category: document.getElementById("categoryInput").value,
+          description: document.getElementById("descInput").value.trim(),
+          link: document.getElementById("linkInput").value.trim(),
+          image: uploadedImageData,
+        };
+
+        projects.unshift(newProject);
+        saveProjects();
+        renderProjects();
+        closeAddModal();
+        e.target.reset();
+        uploadedImageData = "";
+        document.getElementById("previewImg").style.display = "none";
+        document.getElementById("uploadText").textContent =
+          "برای انتخاب تصویر کلیک کنید (JPG, PNG, WebP)";
+      });
+
+      function deleteProject(event, id) {
+        event.stopPropagation();
+        if (!confirm("این پروژه حذف شود؟")) return;
+        projects = projects.filter((p) => p.id !== id);
+        saveProjects();
+        renderProjects();
+      }
+
+      function openAddModal() {
+        document.getElementById("addModal").classList.add("open");
+      }
+
+      function closeAddModal() {
+        document.getElementById("addModal").classList.remove("open");
+      }
+
+      function openViewModal(id) {
+        const project = projects.find((p) => p.id === id);
+        if (!project) return;
+        document.getElementById("viewTitle").textContent = project.title;
+        document.getElementById("viewImg").src = project.image;
+        document.getElementById("viewCat").textContent = project.category;
+        document.getElementById("viewDesc").textContent = project.description;
+
+        const linkEl = document.getElementById("viewLink");
+        if (project.link) {
+          linkEl.href = project.link;
+          linkEl.style.display = "inline-flex";
+        } else {
+          linkEl.style.display = "none";
+        }
+        document.getElementById("viewModal").classList.add("open");
+      }
+
+      function closeViewModal() {
+        document.getElementById("viewModal").classList.remove("open");
+      }
+
+      document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) overlay.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeAddModal();
+          closeViewModal();
+        }
+      });
+
+      renderProjects();
+    </script>
+  </body>
+</html>
