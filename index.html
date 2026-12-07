@@ -1258,15 +1258,18 @@
         return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
       }
 
+      // مسیر تصاویر به‌صورت نسبی ساخته می‌شود تا در GitHub Pages نیز
+      // داخل آدرس پروژه (Repository) درست resolve شود.
       function assetPaths(fileName, extraAliases = []) {
-        return [
-          `assets/aistudio/${fileName}`,
+        const paths = [
           `./assets/aistudio/${fileName}`,
-          `/assets/aistudio/${fileName}`,
-          fileName,
-          `images/${fileName}`,
-          ...extraAliases,
+          `./assets/${fileName}`,
+          `./images/aistudio/${fileName}`,
+          `./images/${fileName}`,
+          `./${fileName}`,
+          ...extraAliases.map((name) => `./${name}`),
         ];
+        return [...new Set(paths)].map((path) => new URL(path, document.baseURI).href);
       }
 
       const projects = [
